@@ -81,7 +81,7 @@ function Hero() {
         </div>
 
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
-          ☰
+          {menuOpen ? "x" : "☰"}
         </button>
 
         {/* ===== الروابط الديناميكية ===== */}

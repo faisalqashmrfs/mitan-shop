@@ -47,7 +47,7 @@ export default function Branches() {
       </div>
       
       {/* ===== الاقتباس ===== */}
-      <p className='paragrafelast'>“{t('branches.quote')}”</p>
+      <p  style={{ marginBottom: "10px" }} className='paragrafelast'>“{t('branches.quote')}”</p>
       
       <img className="Branches-bg" src="/BGmarkit.jpg" alt="Hero Background" />
     </div>

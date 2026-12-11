@@ -25,8 +25,15 @@ i18n
     }
   });
 
+// 1. تصحيح فوري عند بدء التشغيل لأول مرة:
+// نقرأ اللغة التي استقرت عليها المكتبة فوراً ونطبق الاتجاه بناءً عليها
+const currentResolvedLang = i18n.language || 'en';
+document.documentElement.dir = currentResolvedLang.startsWith('ar') ? 'rtl' : 'ltr';
+document.documentElement.lang = currentResolvedLang;
+
+// 2. الاستماع لأي تغييرات تحدث لاحقاً عندما يضغط المستخدم على زر التبديل:
 i18n.on('languageChanged', (lng) => {
-  document.documentElement.dir = lng === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = lng.startsWith('ar') ? 'rtl' : 'ltr';
   document.documentElement.lang = lng;
 });
 
